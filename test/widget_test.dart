@@ -264,5 +264,49 @@ void main() {
       expect(find.byIcon(Icons.favorite_rounded), findsOneWidget);
       expect(cubit.state.status, MoviesStatus.loaded);
     });
+
+    testWidgets(
+        'renders My List and Recommended modal bottom sheets without Infinity/NaN errors',
+        (tester) async {
+      tester.view.physicalSize = const Size(828, 1792);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final movies = [
+        _sampleMovie(id: 1, title: 'Under Paris', voteAverage: 9.6),
+        _sampleMovie(id: 2, title: 'Damsel', voteAverage: 8.8, adult: false),
+        _sampleMovie(id: 3, title: 'Rima', voteAverage: 9.4, adult: false),
+      ];
+      final repo = _FakeMovieRepository(
+        () async => Success<List<Movie>>(movies),
+      );
+      final cubit = MoviesCubit(
+        getNowPlayingMovies: GetNowPlayingMovies(repo),
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(MovieApp(moviesCubit: cubit));
+      await cubit.loadNowPlayingMovies();
+      await tester.pumpAndSettle();
+
+      // Open "My List" modal bottom sheet
+      await tester.tap(find.byTooltip('Browse all My List'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(GridView), findsOneWidget);
+      expect(find.text('Under Paris'), findsWidgets);
+
+      // Close "My List" sheet
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+
+      // Open "Recommended" modal bottom sheet
+      await tester.tap(find.byTooltip('Browse all Recommended'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(GridView), findsOneWidget);
+      expect(find.text('Rima'), findsWidgets);
+    });
   });
 }

@@ -28,10 +28,14 @@ class MoviePosterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cardWidth = width ?? sizeConfig.posterCardWidth;
+    final finiteWidth = (cardWidth.isFinite && cardWidth > 0)
+        ? cardWidth
+        : sizeConfig.posterCardWidth;
     final dpr = MediaQuery.devicePixelRatioOf(context);
-    final cacheW = (cardWidth * dpr).round().clamp(185, 420);
-    final cacheH =
-        ((cardWidth / AppSpacing.posterAspectRatio) * dpr).round().clamp(278, 630);
+    final rawCacheW = finiteWidth * dpr;
+    final rawCacheH = (finiteWidth / AppSpacing.posterAspectRatio) * dpr;
+    final cacheW = rawCacheW.isFinite ? rawCacheW.round().clamp(185, 420) : 278;
+    final cacheH = rawCacheH.isFinite ? rawCacheH.round().clamp(278, 630) : 417;
 
     return SizedBox(
       width: cardWidth,

@@ -8,7 +8,10 @@ abstract final class ApiConstants {
   static const String imageBaseUrl = 'https://image.tmdb.org/t/p/w185/';
   static const String tmdbWebMovieBaseUrl = 'https://www.themoviedb.org/movie/';
 
-  static const String tmdbApiKey = String.fromEnvironment('TMDB_API_KEY');
+  static const String tmdbApiKey = String.fromEnvironment(
+    'TMDB_API_KEY',
+    defaultValue: '7027dcd8f451f08626fa6ee49e511b9e',
+  );
 
   static const Duration connectTimeout = Duration(seconds: 15);
   static const Duration receiveTimeout = Duration(seconds: 15);
