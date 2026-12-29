@@ -5,8 +5,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/size_config.dart';
 
-/// Screen 1 top header matching the Figma profile avatar, greeting, name,
-/// and right-aligned staggered 3-bar menu icon.
 class HomeHeader extends StatelessWidget {
   const HomeHeader({
     super.key,
